@@ -2,6 +2,7 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // Light / dark mode. Colors below read [AppTheme.isDark], so flipping it and
 // rebuilding the tree recolors every page.
@@ -13,8 +14,22 @@ class AppTheme {
 
   static bool get isDark => isDarkNotifier.value;
 
+  static const _kDarkMode = 'theme.isDark';
+
+  // Restores the mode the user picked last time. Until they pick one, the
+  // app follows the phone's setting.
+  static Future<void> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getBool(_kDarkMode);
+    if (saved != null) isDarkNotifier.value = saved;
+  }
+
   static void toggle() {
     isDarkNotifier.value = !isDarkNotifier.value;
+    // Remember the choice for the next launch
+    SharedPreferences.getInstance().then(
+      (prefs) => prefs.setBool(_kDarkMode, isDarkNotifier.value),
+    );
     // Many widgets are const and would otherwise skip the rebuild, so mark
     // the whole tree dirty to pick up the new colors.
     void rebuild(Element e) {

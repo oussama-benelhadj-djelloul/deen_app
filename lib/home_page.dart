@@ -1,10 +1,9 @@
 import 'package:deen_app/prayertimes_page.dart';
 import 'package:deen_app/design.dart';
 import 'package:deen_app/prayer_service.dart';
+import 'package:deen_app/city_search.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'dart:async';
-import 'dart:convert';
 
 class LocationPermissionPage extends StatefulWidget {
   const LocationPermissionPage({Key? key}) : super(key: key);
@@ -27,6 +26,9 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
   void initState() {
     super.initState();
     _searchController.addListener(_onSearchChanged);
+    // Start reading the built-in city list right away so the first search
+    // is instant
+    CityIndex.load();
   }
 
   @override
@@ -63,54 +65,34 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
       _isSearching = true;
     });
 
-    // Debounce the search
-    _debounce = Timer(const Duration(milliseconds: 500), () {
+    // Short pause so we search once the user stops typing for a moment
+    _debounce = Timer(const Duration(milliseconds: 150), () {
       _searchLocation(query);
     });
   }
 
+  // Searches the city list built into the app, so it works offline
   Future<void> _searchLocation(String query) async {
-    List<LocationSuggestion> results = [];
-    try {
-      // Using Open-Meteo geocoding API - Free and no API key required
-      final url = Uri.https('geocoding-api.open-meteo.com', '/v1/search', {
-        'name': query,
-        'count': '3', // Max 3 so the list never overlaps the button below
-        'language': 'ar',
-        'format': 'json',
-      });
+    final index = await CityIndex.load();
+    // Max 3 so the list never overlaps the button below
+    final results = index
+        .search(query, limit: 3)
+        .map(
+          (c) => LocationSuggestion(
+            displayName: c.country.isNotEmpty
+                ? '${c.name}، ${c.country}'
+                : c.name,
+            latitude: c.latitude,
+            longitude: c.longitude,
+            city: c.name,
+            region: c.region,
+            country: c.country,
+            countryCode: c.countryCode,
+          ),
+        )
+        .toList();
 
-      final response = await http.get(url).timeout(const Duration(seconds: 10));
-
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        final List<dynamic> items = data['results'] ?? [];
-        results = items
-            .map((item) {
-              final name = item['name'] ?? '';
-              final country = item['country'] ?? '';
-              final region = item['admin1'] ?? '';
-              final countryCode = item['country_code'] ?? '';
-              return LocationSuggestion(
-                displayName: country.isNotEmpty ? '$name، $country' : name,
-                latitude: (item['latitude'] as num).toDouble(),
-                longitude: (item['longitude'] as num).toDouble(),
-                city: name,
-                region: region,
-                country: country,
-                countryCode: countryCode,
-              );
-            })
-            .take(3)
-            .toList();
-      } else {
-        print('Location search failed: HTTP ${response.statusCode}');
-      }
-    } catch (e) {
-      print('Error searching location: $e');
-    }
-
-    // Ignore stale responses if the user kept typing
+    // Ignore stale results if the user kept typing
     if (!mounted || query != _searchController.text.trim()) return;
 
     setState(() {
@@ -296,11 +278,7 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
             height: 23,
             child: _isSearching
                 ? const Center(child: ArcSpinner())
-                : Icon(
-                    Icons.my_location,
-                    size: 23,
-                    color: AppColors.zinc400,
-                  ),
+                : Icon(Icons.my_location, size: 23, color: AppColors.zinc400),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -386,10 +364,7 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
                         suggestion.country,
                       ].where((s) => s.isNotEmpty).toSet().join('، '),
                       textDirection: TextDirection.rtl,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: AppColors.zinc400,
-                      ),
+                      style: TextStyle(fontSize: 14, color: AppColors.zinc400),
                     ),
                 ],
               ),
@@ -423,7 +398,8 @@ class LocationSuggestion {
   // "City, Region" as shown in the prayer times header
   String get headerName {
     if (city.isEmpty) return displayName;
-    if (region.isEmpty || region == city) return city;
+    // Skip the region when it just repeats the city ("ولاية وهران")
+    if (region.isEmpty || region.contains(city)) return city;
     return '$city, $region';
   }
 }

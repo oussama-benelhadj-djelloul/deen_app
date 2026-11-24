@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'design.dart';
@@ -7,6 +8,20 @@ import 'prayertimes_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Credit required by the CC BY licence of the built-in city list
+  LicenseRegistry.addLicense(
+    () => Stream.value(
+      const LicenseEntryWithLineBreaks(
+        ['GeoNames'],
+        'City names and coordinates from GeoNames (https://www.geonames.org), '
+        'licensed under Creative Commons Attribution 4.0 '
+        '(https://creativecommons.org/licenses/by/4.0/). '
+        'Some Arabic names from Wikipedia. The data was adapted.',
+      ),
+    ),
+  );
+  // Light / dark mode the user chose last time
+  await AppTheme.load();
   // With a saved location the app opens straight on the prayer times
   final saved = await SavedLocation.load();
   runApp(MyApp(savedLocation: saved));
