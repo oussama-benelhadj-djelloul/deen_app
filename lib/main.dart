@@ -2,14 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'design.dart';
 import 'onboarding_screen.dart';
+import 'prayer_service.dart';
+import 'prayertimes_page.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MyApp());
+  // With a saved location the app opens straight on the prayer times
+  final saved = await SavedLocation.load();
+  runApp(MyApp(savedLocation: saved));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final SavedLocation? savedLocation;
+  const MyApp({super.key, this.savedLocation});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +40,9 @@ class MyApp extends StatelessWidget {
                   ),
             child: child!,
           ),
-          home: const OnboardingScreen(),
+          home: savedLocation != null
+              ? PrayerTimesPage(location: savedLocation!)
+              : const OnboardingScreen(),
         );
       },
     );

@@ -1,33 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'dart:async';
-import 'dart:convert';
-import 'package:intl/intl.dart' hide TextDirection;
 import 'package:flutter_svg/flutter_svg.dart';
+import 'prayer_service.dart';
 import 'design.dart';
 import 'adhkar_page.dart';
 import 'home_page.dart';
 
 class PrayerTimesPage extends StatefulWidget {
-  final double latitude;
-  final double longitude;
-  final String locationName;
+  final SavedLocation location;
 
-  const PrayerTimesPage({
-    Key? key,
-    required this.latitude,
-    required this.longitude,
-    required this.locationName,
-  }) : super(key: key);
+  const PrayerTimesPage({super.key, required this.location});
 
   @override
   State<PrayerTimesPage> createState() => _PrayerTimesPageState();
 }
 
 class _PrayerTimesPageState extends State<PrayerTimesPage> {
-  PrayerTimes? _prayerTimes;
+  // Times are calculated on the device, so they show instantly and offline
+  late final PrayerCalculator _calculator = PrayerCalculator(widget.location);
+  // The welcome loading screen shows briefly before the times appear
   bool _isLoading = true;
-  String? _error;
+  Timer? _loadingTimer;
 
   // Left to right, as shown in the nav bar
   static const _tabs = [
@@ -47,7 +40,9 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
   @override
   void initState() {
     super.initState();
-    _fetchPrayerTimes();
+    _loadingTimer = Timer(const Duration(milliseconds: 2500), () {
+      if (mounted) setState(() => _isLoading = false);
+    });
     _clock = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -56,125 +51,13 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
   @override
   void dispose() {
     _clock?.cancel();
+    _loadingTimer?.cancel();
     super.dispose();
   }
 
-  Future<void> _fetchPrayerTimes() async {
-    try {
-      final now = DateTime.now();
-      final dateString = DateFormat('dd-MM-yyyy').format(now);
-
-      // Using Aladhan API - Free Islamic Prayer Times API
-      final url = Uri.parse(
-        'https://api.aladhan.com/v1/timings/$dateString?latitude=${widget.latitude}&longitude=${widget.longitude}&method=2',
-      );
-
-      final response = await http.get(url);
-
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        setState(() {
-          _prayerTimes = PrayerTimes.fromJson(data['data']);
-          _isLoading = false;
-        });
-      } else {
-        setState(() {
-          _error = 'فشل في تحميل مواقيت الصلاة';
-          _isLoading = false;
-        });
-      }
-    } catch (e) {
-      setState(() {
-        _error = 'حدث خطأ في الاتصال';
-        _isLoading = false;
-      });
-      print('Error fetching prayer times: $e');
-    }
-  }
-
-  String _getNextPrayer() {
-    if (_prayerTimes == null) return '';
-
-    final now = DateTime.now();
-    final currentTime = TimeOfDay.now();
-
-    final prayers = [
-      {'name': 'الفجر', 'time': _prayerTimes!.fajr},
-      {'name': 'الصبح', 'time': _prayerTimes!.sunrise},
-      {'name': 'الظهر', 'time': _prayerTimes!.dhuhr},
-      {'name': 'العصر', 'time': _prayerTimes!.asr},
-      {'name': 'المغرب', 'time': _prayerTimes!.maghrib},
-      {'name': 'العشاء', 'time': _prayerTimes!.isha},
-    ];
-
-    for (var prayer in prayers) {
-      final prayerTime = _parseTime(prayer['time'] as String);
-      if (_isTimeAfter(prayerTime, currentTime)) {
-        return prayer['name'] as String;
-      }
-    }
-
-    return 'الفجر'; // If all prayers passed, next is Fajr tomorrow
-  }
-
-  TimeOfDay _parseTime(String time) {
-    final parts = time.split(':');
-    return TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
-  }
-
-  bool _isTimeAfter(TimeOfDay time1, TimeOfDay time2) {
-    if (time1.hour > time2.hour) return true;
-    if (time1.hour == time2.hour && time1.minute > time2.minute) return true;
-    return false;
-  }
-
-  String _getTimeUntilNextPrayer() {
-    if (_prayerTimes == null) return '';
-
-    final now = DateTime.now();
-    final nextPrayerName = _getNextPrayer();
-
-    String? nextPrayerTimeStr;
-    switch (nextPrayerName) {
-      case 'الفجر':
-        nextPrayerTimeStr = _prayerTimes!.fajr;
-        break;
-      case 'الصبح':
-        nextPrayerTimeStr = _prayerTimes!.sunrise;
-        break;
-      case 'الظهر':
-        nextPrayerTimeStr = _prayerTimes!.dhuhr;
-        break;
-      case 'العصر':
-        nextPrayerTimeStr = _prayerTimes!.asr;
-        break;
-      case 'المغرب':
-        nextPrayerTimeStr = _prayerTimes!.maghrib;
-        break;
-      case 'العشاء':
-        nextPrayerTimeStr = _prayerTimes!.isha;
-        break;
-    }
-
-    if (nextPrayerTimeStr == null) return '';
-
-    final nextPrayerTime = _parseTime(nextPrayerTimeStr);
-    var nextPrayerDateTime = DateTime(
-      now.year,
-      now.month,
-      now.day,
-      nextPrayerTime.hour,
-      nextPrayerTime.minute,
-    );
-
-    // If prayer is tomorrow
-    if (nextPrayerDateTime.isBefore(now)) {
-      nextPrayerDateTime = nextPrayerDateTime.add(const Duration(days: 1));
-    }
-
+  String _getTimeUntilNextPrayer(PrayerSlot next, DateTime now) {
     // Round up to whole minutes so it says "1 minute" until the prayer starts
-    final totalMinutes = (nextPrayerDateTime.difference(now).inSeconds / 60)
-        .ceil();
+    final totalMinutes = (next.time.difference(now).inSeconds / 60).ceil();
     final hours = totalMinutes ~/ 60;
     final minutes = totalMinutes % 60;
 
@@ -194,13 +77,9 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
     return '$n $one';
   }
 
-  String _convertTo12Hour(String time24) {
-    final parts = time24.split(':');
-    int hour = int.parse(parts[0]);
-    final minute = parts[1];
-
-    return '$hour:$minute';
-  }
+  // 24-hour time without a leading zero on the hour, e.g. 6:15, 17:35
+  String _formatTime(DateTime t) =>
+      '${t.hour}:${t.minute.toString().padLeft(2, '0')}';
 
   @override
   Widget build(BuildContext context) {
@@ -217,9 +96,7 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
               ? Column(
                   children: [
                     _buildHeader(),
-                    Expanded(
-                      child: _error != null ? _buildError() : _buildContent(),
-                    ),
+                    Expanded(child: _buildContent()),
                   ],
                 )
               : _selectedTab == _adhkarTab
@@ -301,7 +178,7 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                widget.locationName,
+                widget.location.name,
                 textDirection: TextDirection.rtl,
                 textAlign: TextAlign.right,
                 maxLines: 1,
@@ -322,34 +199,12 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
     );
   }
 
-  Widget _buildError() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            _error!,
-            style: const TextStyle(fontSize: 18, color: AppColors.red500),
-          ),
-          const SizedBox(height: 20),
-          ElevatedButton(
-            onPressed: () {
-              setState(() {
-                _isLoading = true;
-                _error = null;
-              });
-              _fetchPrayerTimes();
-            },
-            child: const Text('إعادة المحاولة'),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Content is anchored to the bottom, above the nav bar, like the design.
   // Scrolls only if the screen is too short to fit it.
   Widget _buildContent() {
+    final now = DateTime.now();
+    final today = _calculator.forDay(now);
+    final next = _calculator.next(now);
     return CustomScrollView(
       slivers: [
         SliverFillRemaining(
@@ -357,7 +212,7 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
           child: Column(
             children: [
               const Spacer(),
-              _buildNextPrayerCard(),
+              _buildNextPrayerCard(next, now),
               const SizedBox(height: 20),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 15),
@@ -380,30 +235,8 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
                 ),
               ),
               const SizedBox(height: 8),
-              _buildPrayerTimeItem(
-                'الفجر',
-                _convertTo12Hour(_prayerTimes!.fajr),
-              ),
-              _buildPrayerTimeItem(
-                'الصبح',
-                _convertTo12Hour(_prayerTimes!.sunrise),
-              ),
-              _buildPrayerTimeItem(
-                'الظهر',
-                _convertTo12Hour(_prayerTimes!.dhuhr),
-              ),
-              _buildPrayerTimeItem(
-                'العصر',
-                _convertTo12Hour(_prayerTimes!.asr),
-              ),
-              _buildPrayerTimeItem(
-                'المغرب',
-                _convertTo12Hour(_prayerTimes!.maghrib),
-              ),
-              _buildPrayerTimeItem(
-                'العشاء',
-                _convertTo12Hour(_prayerTimes!.isha),
-              ),
+              for (final slot in today)
+                _buildPrayerTimeItem(slot.name, _formatTime(slot.time)),
               // Keeps the list above the nav bar (glass bar floats over).
               // Builder reads the padding from inside the Scaffold, which
               // includes the bar's height.
@@ -418,7 +251,7 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
     );
   }
 
-  Widget _buildNextPrayerCard() {
+  Widget _buildNextPrayerCard(PrayerSlot next, DateTime now) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 15),
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
@@ -455,7 +288,7 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                  _getTimeUntilNextPrayer(),
+                  _getTimeUntilNextPrayer(next, now),
                   textDirection: TextDirection.rtl,
                   style: TextStyle(
                     fontSize: 14,
@@ -466,7 +299,7 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
                   ),
                 ),
                 Text(
-                  _getNextPrayer(),
+                  next.name,
                   textDirection: TextDirection.rtl,
                   style: TextStyle(
                     fontSize: 18,
@@ -513,7 +346,7 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
   }
 }
 
-// Shown full screen while prayer times are loading
+// Shown full screen for a moment when the prayer page opens
 class _LoadingView extends StatelessWidget {
   const _LoadingView();
 
@@ -524,7 +357,7 @@ class _LoadingView extends StatelessWidget {
       body: Center(
         child: Padding(
           // Design places the group 2.5pt below the screen's center
-          padding: EdgeInsets.only(top: 5),
+          padding: const EdgeInsets.only(top: 5),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -544,7 +377,7 @@ class _LoadingView extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 8.5),
+              const SizedBox(height: 8.5),
               SizedBox(
                 height: 24,
                 child: Center(
@@ -560,42 +393,12 @@ class _LoadingView extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 16.25),
-              ArcSpinner(),
+              const SizedBox(height: 16.25),
+              const ArcSpinner(),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class PrayerTimes {
-  final String fajr;
-  final String sunrise;
-  final String dhuhr;
-  final String asr;
-  final String maghrib;
-  final String isha;
-
-  PrayerTimes({
-    required this.fajr,
-    required this.sunrise,
-    required this.dhuhr,
-    required this.asr,
-    required this.maghrib,
-    required this.isha,
-  });
-
-  factory PrayerTimes.fromJson(Map<String, dynamic> json) {
-    final timings = json['timings'];
-    return PrayerTimes(
-      fajr: timings['Fajr'].toString().substring(0, 5),
-      sunrise: timings['Sunrise'].toString().substring(0, 5),
-      dhuhr: timings['Dhuhr'].toString().substring(0, 5),
-      asr: timings['Asr'].toString().substring(0, 5),
-      maghrib: timings['Maghrib'].toString().substring(0, 5),
-      isha: timings['Isha'].toString().substring(0, 5),
     );
   }
 }

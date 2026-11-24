@@ -1,5 +1,6 @@
 import 'package:deen_app/prayertimes_page.dart';
 import 'package:deen_app/design.dart';
+import 'package:deen_app/prayer_service.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:async';
@@ -89,6 +90,7 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
               final name = item['name'] ?? '';
               final country = item['country'] ?? '';
               final region = item['admin1'] ?? '';
+              final countryCode = item['country_code'] ?? '';
               return LocationSuggestion(
                 displayName: country.isNotEmpty ? '$name، $country' : name,
                 latitude: (item['latitude'] as num).toDouble(),
@@ -96,6 +98,7 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
                 city: name,
                 region: region,
                 country: country,
+                countryCode: countryCode,
               );
             })
             .take(3)
@@ -129,18 +132,24 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
     _focusNode.unfocus();
   }
 
-  void _handleNext() {
-    final location = _selectedLocation;
-    if (location == null) return;
+  Future<void> _handleNext() async {
+    final selected = _selectedLocation;
+    if (selected == null) return;
+
+    // Remember it so next launches open straight on the prayer times, offline
+    final location = SavedLocation(
+      latitude: selected.latitude,
+      longitude: selected.longitude,
+      name: selected.headerName,
+      countryCode: selected.countryCode,
+    );
+    await location.save();
+    if (!mounted) return;
 
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => PrayerTimesPage(
-          latitude: location.latitude,
-          longitude: location.longitude,
-          locationName: location.headerName,
-        ),
+        builder: (context) => PrayerTimesPage(location: location),
       ),
     );
   }
@@ -399,6 +408,7 @@ class LocationSuggestion {
   final String city;
   final String region;
   final String country;
+  final String countryCode;
 
   LocationSuggestion({
     required this.displayName,
@@ -407,6 +417,7 @@ class LocationSuggestion {
     required this.city,
     required this.region,
     required this.country,
+    this.countryCode = '',
   });
 
   // "City, Region" as shown in the prayer times header
