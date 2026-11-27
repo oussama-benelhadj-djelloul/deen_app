@@ -38,7 +38,7 @@ class PrayerNotifications {
     tzdata.initializeTimeZones();
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('@drawable/ic_notification'),
         // Permission is asked separately, on the loading screen
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
