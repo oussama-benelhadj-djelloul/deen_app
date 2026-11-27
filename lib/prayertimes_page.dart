@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'prayer_service.dart';
 import 'widget_sync.dart';
+import 'prayer_notifications.dart';
 import 'design.dart';
 import 'adhkar_page.dart';
 import 'home_page.dart';
@@ -43,12 +44,22 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
     super.initState();
     // Fresh data for the home screen widgets (location may have changed)
     WidgetSync.update(widget.location);
-    _loadingTimer = Timer(const Duration(milliseconds: 2500), () {
-      if (mounted) setState(() => _isLoading = false);
-    });
+    _startLoading();
     _clock = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
     });
+  }
+
+  // The loading screen shows at least 2.5 s, and stays while the
+  // notification prompt is open (it only appears the first time)
+  Future<void> _startLoading() async {
+    final minimum = Completer<void>();
+    _loadingTimer = Timer(const Duration(milliseconds: 2500), minimum.complete);
+    await PrayerNotifications.requestPermission();
+    await minimum.future;
+    if (mounted) setState(() => _isLoading = false);
+    // Reminders 2 minutes before each prayer
+    await PrayerNotifications.schedule(widget.location);
   }
 
   @override
