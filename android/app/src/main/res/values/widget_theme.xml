@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widgets draw a light and a dark layer; the system's dark mode picks
+     which one is visible (0 = visible, 2 = gone: index in the visibility list). -->
+<resources>
+    <integer name="widget_light_visibility">0</integer>
+    <integer name="widget_dark_visibility">2</integer>
+</resources>

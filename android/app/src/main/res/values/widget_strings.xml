@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_prayer_name">الصلاة القادمة</string>
+    <string name="widget_next_prayer_desc">الصلاة القادمة ووقتها والوقت المتبقي</string>
+    <string name="widget_today_name">مواقيت الصلاة</string>
+    <string name="widget_today_desc">مواقيت صلوات اليوم</string>
+    <string name="widget_dhikr_name">ذكر</string>
+    <string name="widget_dhikr_desc">ذكر يتجدد حسب وقت اليوم</string>
+    <string name="widget_empty">افتح التطبيق واختر مدينتك</string>
+</resources>

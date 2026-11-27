@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'prayer_service.dart';
+import 'widget_sync.dart';
 import 'design.dart';
 import 'adhkar_page.dart';
 import 'home_page.dart';
@@ -40,6 +41,8 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
   @override
   void initState() {
     super.initState();
+    // Fresh data for the home screen widgets (location may have changed)
+    WidgetSync.update(widget.location);
     _loadingTimer = Timer(const Duration(milliseconds: 2500), () {
       if (mounted) setState(() => _isLoading = false);
     });

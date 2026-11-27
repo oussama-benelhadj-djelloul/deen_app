@@ -11,11 +11,20 @@
 		22AC5F2E28D9EF3553FFF55F /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8EFB22458AD0BE55B443FC2C /* Pods_Runner.framework */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		3E962C7F5589958BF07466CA /* DeenWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A88357446E51A27EB707D5E2 /* DeenWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5310A1234E70D0D980EB4850 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E13B3955FD0A5C1465D36ECA /* SwiftUI.framework */; };
+		601C4003A6AE76FD8FFB9BC7 /* IBMPlexSansArabic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B17FC40CEEDEB49D1E7FD191 /* IBMPlexSansArabic-Bold.ttf */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
+		870FBF42AF56BFFD20D969DD /* DeenWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B64879764E2318045AE883D1 /* DeenWidgets.swift */; };
+		8FCBB515868EF90A8AEA208B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A28CEDD57BC62E7D40FBDA2 /* Foundation.framework */; };
+		973D1DB739D37FC40702933A /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6F9D128AA7EFD4765C3733D0 /* WidgetKit.framework */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		B8EF9F67C6356F57F9FE76D7 /* IBMPlexSansArabic-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C705410788A5EAE0238690F3 /* IBMPlexSansArabic-Regular.ttf */; };
+		CAC09E67C7BA6E03FE6B105F /* IBMPlexSansArabic-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 21D055D62F29F6606B3CACB5 /* IBMPlexSansArabic-SemiBold.ttf */; };
 		D3B1C354011E1637A08BD4CA /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F5976857B101031A366EC692 /* Pods_RunnerTests.framework */; };
+		D5A8C31C16ADCD14377B1908 /* IBMPlexSansArabic-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B20B200372D914BF1AF12484 /* IBMPlexSansArabic-Medium.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,9 +35,27 @@
 			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
 			remoteInfo = Runner;
 		};
+		7CD1928E2928987EC10E9074 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 892EE771A0240FBE472F08B8;
+			remoteInfo = DeenWidgets;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		43DD4CFDE502577DD8ADE144 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3E962C7F5589958BF07466CA /* DeenWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9705A1C41CF9048500538489 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -45,12 +72,15 @@
 		08CBDB01870715B0BAECEDF4 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		21D055D62F29F6606B3CACB5 /* IBMPlexSansArabic-SemiBold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "IBMPlexSansArabic-SemiBold.ttf"; path = "Fonts/IBMPlexSansArabic-SemiBold.ttf"; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		415E5004C715DB99A870B36F /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
 		4F5EC364D36A690004EEEA07 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		572A02D1889292432021A0DB /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
+		62CDF47F31A2B6079489B74A /* DeenWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = DeenWidgets.entitlements; sourceTree = "<group>"; };
+		6F9D128AA7EFD4765C3733D0 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/WidgetKit.framework; sourceTree = DEVELOPER_DIR; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
@@ -62,8 +92,17 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9A28CEDD57BC62E7D40FBDA2 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		A88357446E51A27EB707D5E2 /* DeenWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DeenWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AC7A02CF42B760AFAB70CDE2 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
+		B17FC40CEEDEB49D1E7FD191 /* IBMPlexSansArabic-Bold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "IBMPlexSansArabic-Bold.ttf"; path = "Fonts/IBMPlexSansArabic-Bold.ttf"; sourceTree = "<group>"; };
+		B20B200372D914BF1AF12484 /* IBMPlexSansArabic-Medium.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "IBMPlexSansArabic-Medium.ttf"; path = "Fonts/IBMPlexSansArabic-Medium.ttf"; sourceTree = "<group>"; };
+		B64879764E2318045AE883D1 /* DeenWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeenWidgets.swift; sourceTree = "<group>"; };
 		BDBFB08526667BDCB2024286 /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
+		C00BAEDB881A9D5CDFCD7BE7 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C705410788A5EAE0238690F3 /* IBMPlexSansArabic-Regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "IBMPlexSansArabic-Regular.ttf"; path = "Fonts/IBMPlexSansArabic-Regular.ttf"; sourceTree = "<group>"; };
+		DE8DE99350A56B0289D1C967 /* Runner.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
+		E13B3955FD0A5C1465D36ECA /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/SwiftUI.framework; sourceTree = DEVELOPER_DIR; };
 		F5976857B101031A366EC692 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -73,6 +112,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				D3B1C354011E1637A08BD4CA /* Pods_RunnerTests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8C1E5BFDB7B0102A9219115D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FCBB515868EF90A8AEA208B /* Foundation.framework in Frameworks */,
+				973D1DB739D37FC40702933A /* WidgetKit.framework in Frameworks */,
+				5310A1234E70D0D980EB4850 /* SwiftUI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -100,6 +149,7 @@
 			children = (
 				8EFB22458AD0BE55B443FC2C /* Pods_Runner.framework */,
 				F5976857B101031A366EC692 /* Pods_RunnerTests.framework */,
+				BE0FCD71A91B547AA6BB0C9F /* iOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -124,6 +174,7 @@
 				331C8082294A63A400263BE5 /* RunnerTests */,
 				BFFC9A98B54B5F3A3E8BB206 /* Pods */,
 				6653E4BA5249B3DB2D8D11F4 /* Frameworks */,
+				A4A6E29DB99052AECB2FD5C2 /* DeenWidgets */,
 			);
 			sourceTree = "<group>";
 		};
@@ -132,6 +183,7 @@
 			children = (
 				97C146EE1CF9000F007C117D /* Runner.app */,
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
+				A88357446E51A27EB707D5E2 /* DeenWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -147,8 +199,34 @@
 				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
+				DE8DE99350A56B0289D1C967 /* Runner.entitlements */,
 			);
 			path = Runner;
+			sourceTree = "<group>";
+		};
+		A4A6E29DB99052AECB2FD5C2 /* DeenWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				B64879764E2318045AE883D1 /* DeenWidgets.swift */,
+				C00BAEDB881A9D5CDFCD7BE7 /* Info.plist */,
+				62CDF47F31A2B6079489B74A /* DeenWidgets.entitlements */,
+				C705410788A5EAE0238690F3 /* IBMPlexSansArabic-Regular.ttf */,
+				B20B200372D914BF1AF12484 /* IBMPlexSansArabic-Medium.ttf */,
+				21D055D62F29F6606B3CACB5 /* IBMPlexSansArabic-SemiBold.ttf */,
+				B17FC40CEEDEB49D1E7FD191 /* IBMPlexSansArabic-Bold.ttf */,
+			);
+			name = DeenWidgets;
+			path = DeenWidgets;
+			sourceTree = "<group>";
+		};
+		BE0FCD71A91B547AA6BB0C9F /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				9A28CEDD57BC62E7D40FBDA2 /* Foundation.framework */,
+				6F9D128AA7EFD4765C3733D0 /* WidgetKit.framework */,
+				E13B3955FD0A5C1465D36ECA /* SwiftUI.framework */,
+			);
+			name = iOS;
 			sourceTree = "<group>";
 		};
 		BFFC9A98B54B5F3A3E8BB206 /* Pods */ = {
@@ -187,6 +265,23 @@
 			productReference = 331C8081294A63A400263BE5 /* RunnerTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		892EE771A0240FBE472F08B8 /* DeenWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EC693AECDF0218FE09A2C33E /* Build configuration list for PBXNativeTarget "DeenWidgets" */;
+			buildPhases = (
+				A03FB21428C46CA7B3144BB7 /* Sources */,
+				8C1E5BFDB7B0102A9219115D /* Frameworks */,
+				4B8B047C8780DE3C30A623C5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DeenWidgets;
+			productName = DeenWidgets;
+			productReference = A88357446E51A27EB707D5E2 /* DeenWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		97C146ED1CF9000F007C117D /* Runner */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 97C147051CF9000F007C117D /* Build configuration list for PBXNativeTarget "Runner" */;
@@ -197,12 +292,14 @@
 				97C146EB1CF9000F007C117D /* Frameworks */,
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
+				43DD4CFDE502577DD8ADE144 /* Embed Foundation Extensions */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				3BB0E182FE705D9EACA6B0B0 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				FBD5C66CE1D63A4D11EB5F67 /* PBXTargetDependency */,
 			);
 			name = Runner;
 			productName = Runner;
@@ -244,6 +341,7 @@
 			targets = (
 				97C146ED1CF9000F007C117D /* Runner */,
 				331C8080294A63A400263BE5 /* RunnerTests */,
+				892EE771A0240FBE472F08B8 /* DeenWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -253,6 +351,17 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B8B047C8780DE3C30A623C5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B8EF9F67C6356F57F9FE76D7 /* IBMPlexSansArabic-Regular.ttf in Resources */,
+				D5A8C31C16ADCD14377B1908 /* IBMPlexSansArabic-Medium.ttf in Resources */,
+				CAC09E67C7BA6E03FE6B105F /* IBMPlexSansArabic-SemiBold.ttf in Resources */,
+				601C4003A6AE76FD8FFB9BC7 /* IBMPlexSansArabic-Bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -382,6 +491,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A03FB21428C46CA7B3144BB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				870FBF42AF56BFFD20D969DD /* DeenWidgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -389,6 +506,12 @@
 			isa = PBXTargetDependency;
 			target = 97C146ED1CF9000F007C117D /* Runner */;
 			targetProxy = 331C8085294A63A400263BE5 /* PBXContainerItemProxy */;
+		};
+		FBD5C66CE1D63A4D11EB5F67 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = DeenWidgets;
+			target = 892EE771A0240FBE472F08B8 /* DeenWidgets */;
+			targetProxy = 7CD1928E2928987EC10E9074 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -455,7 +578,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
@@ -470,6 +593,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = D4384XJZ5K;
 				ENABLE_BITCODE = NO;
@@ -536,6 +660,89 @@
 			};
 			name = Profile;
 		};
+		3FEEBA764AC70C51FB1ED1CB /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = DeenWidgets/DeenWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = D4384XJZ5K;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DeenWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.example.deen-App.DeenWidgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Profile;
+		};
+		448A5CE8C71B11681AB744CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = DeenWidgets/DeenWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = D4384XJZ5K;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DeenWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.example.deen-App.DeenWidgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		57A306638BFB416743A22023 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = DeenWidgets/DeenWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = D4384XJZ5K;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DeenWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.example.deen-App.DeenWidgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		97C147031CF9000F007C117D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -585,7 +792,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -636,7 +843,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
@@ -653,6 +860,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = D4384XJZ5K;
 				ENABLE_BITCODE = NO;
@@ -676,6 +884,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = D4384XJZ5K;
 				ENABLE_BITCODE = NO;
@@ -721,6 +930,16 @@
 				97C147061CF9000F007C117D /* Debug */,
 				97C147071CF9000F007C117D /* Release */,
 				249021D4217E4FDB00AE95B9 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EC693AECDF0218FE09A2C33E /* Build configuration list for PBXNativeTarget "DeenWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				57A306638BFB416743A22023 /* Release */,
+				448A5CE8C71B11681AB744CC /* Debug */,
+				3FEEBA764AC70C51FB1ED1CB /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

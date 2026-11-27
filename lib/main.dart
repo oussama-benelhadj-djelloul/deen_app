@@ -5,6 +5,7 @@ import 'design.dart';
 import 'onboarding_screen.dart';
 import 'prayer_service.dart';
 import 'prayertimes_page.dart';
+import 'widget_sync.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,6 +23,8 @@ Future<void> main() async {
   );
   // Light / dark mode the user chose last time
   await AppTheme.load();
+  // Home screen widgets: shared storage with the iOS widget extension
+  await WidgetSync.init();
   // With a saved location the app opens straight on the prayer times
   final saved = await SavedLocation.load();
   runApp(MyApp(savedLocation: saved));
