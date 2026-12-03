@@ -6,6 +6,7 @@ import 'widget_sync.dart';
 import 'prayer_notifications.dart';
 import 'design.dart';
 import 'adhkar_page.dart';
+import 'adhkar_data.dart';
 import 'home_page.dart';
 
 class PrayerTimesPage extends StatefulWidget {
@@ -45,6 +46,7 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
     // Fresh data for the home screen widgets (location may have changed)
     WidgetSync.update(widget.location);
     _startLoading();
+    pendingAdhkarChapter.addListener(_showPendingAdhkar);
     _clock = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -58,12 +60,21 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
     await PrayerNotifications.requestPermission();
     await minimum.future;
     if (mounted) setState(() => _isLoading = false);
+    _showPendingAdhkar();
     // Reminders 2 minutes before each prayer
     await PrayerNotifications.schedule(widget.location);
   }
 
+  // A tapped adhkar notification: go to the Adhkar tab, which opens the
+  // chapter itself
+  void _showPendingAdhkar() {
+    if (pendingAdhkarChapter.value == null || _isLoading || !mounted) return;
+    if (_selectedTab != _adhkarTab) setState(() => _selectedTab = _adhkarTab);
+  }
+
   @override
   void dispose() {
+    pendingAdhkarChapter.removeListener(_showPendingAdhkar);
     _clock?.cancel();
     _loadingTimer?.cancel();
     super.dispose();

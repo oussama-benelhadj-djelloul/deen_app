@@ -18,6 +18,34 @@ class _AdhkarPageState extends State<AdhkarPage> {
   final _navigatorKey = GlobalKey<NavigatorState>();
 
   @override
+  void initState() {
+    super.initState();
+    pendingAdhkarChapter.addListener(_openPending);
+    // The tab may have been opened for a chapter already waiting
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openPending());
+  }
+
+  @override
+  void dispose() {
+    pendingAdhkarChapter.removeListener(_openPending);
+    super.dispose();
+  }
+
+  // Opens the chapter of a tapped notification, on top of the categories
+  Future<void> _openPending() async {
+    final id = pendingAdhkarChapter.value;
+    if (id == null) return;
+    pendingAdhkarChapter.value = null;
+    final chapter = await HisnAlMuslim.chapter(id);
+    final navigator = _navigatorKey.currentState;
+    if (chapter == null || navigator == null || !mounted) return;
+    navigator.popUntil((route) => route.isFirst);
+    navigator.push(
+      CupertinoPageRoute(builder: (_) => _DhikrReaderView(chapter: chapter)),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     // Android back button pops inside the tab first
     return NavigatorPopHandler(

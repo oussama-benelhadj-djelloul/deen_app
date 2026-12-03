@@ -1,4 +1,4 @@
-package com.example.deen_app.widgets
+package com.hudu.deen.widgets
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -12,9 +12,9 @@ import android.os.Bundle
 import android.text.Layout
 import android.view.View
 import android.widget.RemoteViews
-import com.example.deen_app.widgets.TextImage.Weight
-import com.example.deen_app.MainActivity
-import com.example.deen_app.R
+import com.hudu.deen.widgets.TextImage.Weight
+import com.hudu.deen.MainActivity
+import com.hudu.deen.R
 import es.antonborri.home_widget.HomeWidgetLaunchIntent
 import es.antonborri.home_widget.HomeWidgetProvider
 

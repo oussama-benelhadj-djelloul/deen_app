@@ -1,4 +1,4 @@
-package com.example.deen_app
+package com.hudu.deen
 
 import io.flutter.embedding.android.FlutterActivity
 

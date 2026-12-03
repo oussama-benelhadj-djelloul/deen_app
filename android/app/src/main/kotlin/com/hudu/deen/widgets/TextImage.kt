@@ -1,4 +1,4 @@
-package com.example.deen_app.widgets
+package com.hudu.deen.widgets
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -10,7 +10,7 @@ import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import android.text.TextUtils
 import androidx.core.content.res.ResourcesCompat
-import com.example.deen_app.R
+import com.hudu.deen.R
 import kotlin.math.ceil
 import kotlin.math.min
 

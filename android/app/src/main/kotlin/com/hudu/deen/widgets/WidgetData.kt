@@ -1,4 +1,4 @@
-package com.example.deen_app.widgets
+package com.hudu.deen.widgets
 
 import android.content.Context
 import es.antonborri.home_widget.HomeWidgetPlugin

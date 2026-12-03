@@ -5,7 +5,7 @@ import WidgetKit
 // The Flutter app precomputes their data (lib/widget_sync.dart) into the
 // shared App Group; these widgets only pick what to show for the time.
 
-private let appGroupId = "group.com.example.deenApp"
+private let appGroupId = "group.com.hudu.deen"
 private let dataKey = "deen_widget_data"
 
 // MARK: - Data

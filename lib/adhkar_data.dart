@@ -1,4 +1,6 @@
 import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 // Hisn al-Muslim (حصن المسلم) by Sa'id bin Ali bin Wahf al-Qahtani, taken
@@ -37,6 +39,10 @@ class DhikrChapter {
     adhkar: [for (final d in json['adhkar'] as List) Dhikr.fromJson(d)],
   );
 }
+
+// A chapter to open on the Adhkar tab from outside the app's pages, set
+// when an adhkar notification is tapped (lib/prayer_notifications.dart)
+final pendingAdhkarChapter = ValueNotifier<int?>(null);
 
 class HisnAlMuslim {
   static Future<List<DhikrChapter>>? _chapters;

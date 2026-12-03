@@ -4,9 +4,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'adhkar_data.dart';
 import 'prayer_service.dart';
 
-// A plain notification 2 minutes before each prayer.
+// A plain notification 2 minutes before each prayer, and adhkar reminders
+// 10 minutes after Fajr (morning), Asr (evening) and Isha (sleep). Tapping
+// an adhkar reminder opens that chapter.
 //
 // Everything is scheduled on the device ahead of time from the locally
 // calculated times, so it works offline and with the app closed. The
@@ -17,16 +20,36 @@ class PrayerNotifications {
 
   static const _before = Duration(minutes: 2);
   static const _exactAskedKey = 'notifications.exactAlarmAsked';
-  // iOS keeps at most 64 pending notifications: 12 days x 5 prayers
-  static const _days = 12;
+  static const _adhkarAfter = Duration(minutes: 10);
+  // iOS keeps at most 64 pending notifications: 8 days x (5 + 3)
+  static const _days = 8;
   // Index 1 of the day's slots is sunrise, which isn't a prayer
   static const _sunriseIndex = 1;
+  static const _payloadPrefix = 'adhkar:';
+
+  // Slot index (Fajr, Asr, Isha) -> (title, Hisn al-Muslim chapter)
+  static const _adhkar = {
+    0: ('أذكار الصباح', 27),
+    3: ('أذكار المساء', 27),
+    5: ('أذكار النوم', 28),
+  };
 
   static const _details = NotificationDetails(
     android: AndroidNotificationDetails(
       'prayer_reminders',
       'تذكير الصلاة',
       channelDescription: 'تنبيه قبل كل صلاة بدقيقتين',
+      importance: Importance.high,
+      priority: Priority.high,
+    ),
+    iOS: DarwinNotificationDetails(),
+  );
+
+  static const _adhkarDetails = NotificationDetails(
+    android: AndroidNotificationDetails(
+      'adhkar_reminders',
+      'تذكير الأذكار',
+      channelDescription: 'أذكار الصباح والمساء والنوم',
       importance: Importance.high,
       priority: Priority.high,
     ),
@@ -46,8 +69,21 @@ class PrayerNotifications {
           requestSoundPermission: false,
         ),
       ),
+      // Tapped while the app is running or in the background
+      onDidReceiveNotificationResponse: (r) => _onTap(r.payload),
     );
     _ready = true;
+    // Tapped while the app was closed: it was launched by the notification
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    if (launch?.didNotificationLaunchApp ?? false) {
+      _onTap(launch!.notificationResponse?.payload);
+    }
+  }
+
+  static void _onTap(String? payload) {
+    if (payload == null || !payload.startsWith(_payloadPrefix)) return;
+    final chapter = int.tryParse(payload.substring(_payloadPrefix.length));
+    if (chapter != null) pendingAdhkarChapter.value = chapter;
   }
 
   // Shows the system "allow notifications" prompt. The system only shows
@@ -108,6 +144,20 @@ class PrayerNotifications {
             androidScheduleMode: mode,
             title: 'صلاة ${slots[i].name} بعد دقيقتين',
             body: location.name,
+          );
+        }
+        for (final MapEntry(key: i, value: (title, chapter))
+            in _adhkar.entries) {
+          final at = slots[i].time.add(_adhkarAfter);
+          if (!at.isAfter(now)) continue;
+          await _plugin.zonedSchedule(
+            id: id++,
+            scheduledDate: tz.TZDateTime.from(at, tz.UTC),
+            notificationDetails: _adhkarDetails,
+            androidScheduleMode: mode,
+            title: title,
+            body: 'اضغط لقراءة $title',
+            payload: '$_payloadPrefix$chapter',
           );
         }
       }

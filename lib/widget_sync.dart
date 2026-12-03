@@ -14,14 +14,14 @@ import 'prayer_service.dart';
 // the app isn't opened for a while.
 class WidgetSync {
   // Shared storage between the iOS app and its widget extension
-  static const appGroupId = 'group.com.example.deenApp';
+  static const appGroupId = 'group.com.hudu.deen';
   static const _dataKey = 'deen_widget_data';
 
   static const iOSWidgetName = 'DeenWidgets';
   static const _androidProviders = [
-    'com.example.deen_app.widgets.NextPrayerWidget',
-    'com.example.deen_app.widgets.TodayPrayersWidget',
-    'com.example.deen_app.widgets.DhikrWidget',
+    'com.hudu.deen.widgets.NextPrayerWidget',
+    'com.hudu.deen.widgets.TodayPrayersWidget',
+    'com.hudu.deen.widgets.DhikrWidget',
   ];
 
   static const _prayerDays = 30;
