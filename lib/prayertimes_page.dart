@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hudu_ui/hudu_ui.dart';
 import 'prayer_service.dart';
 import 'widget_sync.dart';
 import 'prayer_notifications.dart';
-import 'design.dart';
 import 'adhkar_page.dart';
 import 'adhkar_data.dart';
 import 'home_page.dart';
@@ -126,7 +125,12 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
                 )
               : _selectedTab == _adhkarTab
               ? const AdhkarPage()
-              : ComingSoonView(tab: _tabs[_selectedTab]),
+              : ComingSoonView(
+                  tab: _tabs[_selectedTab],
+                  title: 'قريباً 🌿',
+                  message:
+                      'نعمل بهدوء على تجهيز قسم ${_tabs[_selectedTab].label}، ترقّبه قريباً بإذن الله.',
+                ),
         ),
       ),
       // The glass bar floats over the content, which scrolls behind it
@@ -159,68 +163,18 @@ class _PrayerTimesPageState extends State<PrayerTimesPage> {
   }
 
   Widget _buildHeader() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(15, 17, 15, 0),
-      child: SizedBox(
-        height: 24,
-        child: Row(
-          textDirection: TextDirection.ltr,
-          children: [
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _changeLocation,
-              child: Text(
-                'تغيير',
-                style: TextStyle(
-                  fontSize: 16,
-                  leadingDistribution: TextLeadingDistribution.even,
-                  height: 1.5,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.zinc700,
-                ),
-              ),
-            ),
-            // Light / dark toggle: shows the mode a tap switches to (moon in
-            // light mode, sun in dark mode)
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: AppTheme.toggle,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 11, right: 4),
-                child: SvgPicture.asset(
-                  AppTheme.isDark
-                      ? 'assets/icons/sun.svg'
-                      : 'assets/icons/moon.svg',
-                  width: 22,
-                  height: 22,
-                  colorFilter: ColorFilter.mode(
-                    AppColors.zinc700,
-                    BlendMode.srcIn,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                widget.location.name,
-                textDirection: TextDirection.rtl,
-                textAlign: TextAlign.right,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 16,
-                  leadingDistribution: TextLeadingDistribution.even,
-                  height: 1.5,
-                  color: AppColors.zinc400,
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Icon(Icons.my_location, size: 22, color: AppColors.zinc500),
-          ],
-        ),
+    return AppHeader(
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        textDirection: TextDirection.ltr,
+        children: [
+          AppHeaderTextButton(label: 'تغيير', onTap: _changeLocation),
+          // Light / dark toggle
+          const ThemeToggleButton(padding: EdgeInsets.only(left: 11, right: 4)),
+        ],
       ),
+      title: Text(widget.location.name),
+      leading: Icon(Icons.my_location, size: 22, color: AppColors.zinc500),
     );
   }
 

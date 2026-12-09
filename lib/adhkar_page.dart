@@ -1,8 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:hudu_ui/hudu_ui.dart';
+
 import 'adhkar_data.dart';
-import 'design.dart';
 
 // Adhkar tab. Has its own navigator so pages opened from it keep the bottom
 // nav bar visible, with the platform slide and swipe-back gesture.
@@ -62,6 +63,8 @@ class _AdhkarPageState extends State<AdhkarPage> {
   }
 }
 
+const _searchHint = 'البحث';
+
 void _openChapter(BuildContext context, DhikrChapter chapter) {
   Navigator.of(context).push(
     CupertinoPageRoute(builder: (_) => _DhikrReaderView(chapter: chapter)),
@@ -94,7 +97,7 @@ class _CategoriesViewState extends State<_CategoriesView> {
         if (query.isEmpty) {
           cards = [
             for (final category in adhkarCategories)
-              AdhkarCard(
+              ListCard(
                 title: category.title,
                 subtitle: adhkarCountLabel(
                   category.chapterIds.fold(
@@ -102,7 +105,7 @@ class _CategoriesViewState extends State<_CategoriesView> {
                     (sum, id) => sum + (chapters[id]?.adhkar.length ?? 0),
                   ),
                 ),
-                image: category.image,
+                image: AssetImage(category.image),
                 imageLabel: category.coverLabel,
                 onTap: chapters.isEmpty
                     ? null
@@ -127,9 +130,10 @@ class _CategoriesViewState extends State<_CategoriesView> {
           ];
         }
 
-        return AdhkarListScaffold(
+        return ListScaffold(
           title: 'أذكار',
           onSearch: (value) => setState(() => _query = value),
+          searchHint: _searchHint,
           cards: cards,
         );
       },
@@ -155,10 +159,11 @@ class _ChaptersViewState extends State<_ChaptersView> {
   @override
   Widget build(BuildContext context) {
     final query = _query.trim();
-    return AdhkarListScaffold(
+    return ListScaffold(
       title: widget.title,
       showBack: true,
       onSearch: (value) => setState(() => _query = value),
+      searchHint: _searchHint,
       cards: [
         for (final chapter in widget.chapters)
           if (chapter.title.contains(query)) _ChapterCard(chapter: chapter),
@@ -173,7 +178,7 @@ class _ChapterCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AdhkarCard(
+    return ListCard(
       title: chapter.title,
       subtitle: adhkarCountLabel(chapter.adhkar.length),
       onTap: () => _openChapter(context, chapter),
@@ -232,7 +237,7 @@ class _DhikrReaderViewState extends State<_DhikrReaderView> {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: AdhkarHeader(title: widget.chapter.title, showBack: true),
+              child: PageHeader(title: widget.chapter.title, showBack: true),
             ),
             const SizedBox(height: 24),
             Expanded(
@@ -291,7 +296,7 @@ class _DhikrCard extends StatelessWidget {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                child: Text(dhikr.text, style: AppTextStyles.dhikr),
+                child: Text(dhikr.text, style: AppTextStyles.readerBody),
               ),
             ),
             const SizedBox(height: 16),
@@ -302,252 +307,13 @@ class _DhikrCard extends StatelessWidget {
                   child: Text(
                     done ? 'تم ✓' : repeatLabel(remaining),
                     key: ValueKey(remaining),
-                    style: AppTextStyles.dhikrMeta,
+                    style: AppTextStyles.readerMeta,
                   ),
                 ),
                 const Spacer(),
-                Text('$total/$position', style: AppTextStyles.dhikrMeta),
+                Text('$total/$position', style: AppTextStyles.readerMeta),
               ],
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ─── Shared adhkar layout ───────────────────────────────────────────────────
-
-// Optional back chevron and the page title
-class AdhkarHeader extends StatelessWidget {
-  final String title;
-  final bool showBack;
-
-  const AdhkarHeader({super.key, required this.title, this.showBack = false});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (showBack) ...[
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => Navigator.of(context).pop(),
-            child: SizedBox(
-              width: 36,
-              height: 36,
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                // Chevron icons auto-mirror in RTL; force LTR so it points
-                // right like the design
-                child: Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Icon(
-                    Icons.chevron_right,
-                    size: 28,
-                    color: AppColors.zinc700,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-        ],
-        ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 36),
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.pageTitle,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// Header, search field and a list of cards
-class AdhkarListScaffold extends StatelessWidget {
-  final String title;
-  final bool showBack;
-  final ValueChanged<String> onSearch;
-  final List<Widget> cards;
-
-  const AdhkarListScaffold({
-    super.key,
-    required this.title,
-    required this.onSearch,
-    required this.cards,
-    this.showBack = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.background,
-      child: GestureDetector(
-        // Tap outside the field to dismiss the keyboard
-        onTap: () => FocusScope.of(context).unfocus(),
-        behavior: HitTestBehavior.translucent,
-        child: ListView(
-          // Bottom padding lets the last card scroll clear of the nav bar
-          padding: EdgeInsets.fromLTRB(
-            16,
-            12,
-            16,
-            24 + MediaQuery.paddingOf(context).bottom,
-          ),
-          children: [
-            AdhkarHeader(title: title, showBack: showBack),
-            const SizedBox(height: 18),
-            AppSearchField(onChanged: onSearch),
-            const SizedBox(height: 24),
-            for (var i = 0; i < cards.length; i++) ...[
-              if (i > 0) const SizedBox(height: 12),
-              cards[i],
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class AppSearchField extends StatelessWidget {
-  final ValueChanged<String> onChanged;
-  const AppSearchField({super.key, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 46,
-      padding: const EdgeInsetsDirectional.only(start: 14, end: 16),
-      decoration: BoxDecoration(
-        color: AppColors.zinc100,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.search, size: 24, color: AppColors.zinc400),
-          const SizedBox(width: 10),
-          Expanded(
-            child: TextField(
-              onChanged: onChanged,
-              textInputAction: TextInputAction.search,
-              cursorColor: AppColors.zinc600,
-              style: AppTextStyles.input,
-              decoration: InputDecoration(
-                hintText: 'البحث',
-                hintStyle: AppTextStyles.hint,
-                border: InputBorder.none,
-                isCollapsed: true,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// Grey rounded card with a title, a subtitle and optional artwork. Grows
-// taller when the title wraps to two lines.
-class AdhkarCard extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String? image;
-  // Text written in the middle of the artwork
-  final String? imageLabel;
-  final VoidCallback? onTap;
-
-  const AdhkarCard({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    this.image,
-    this.imageLabel,
-    this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 92),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(
-          color: AppColors.zinc100,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Row(
-          children: [
-            if (image != null) ...[
-              _buildArtwork(image!),
-              const SizedBox(width: 16),
-            ],
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.cardTitle,
-                  ),
-                  const SizedBox(height: 2),
-                  Text(subtitle, style: AppTextStyles.cardSubtitle),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildArtwork(String image) {
-    return Container(
-      width: 64,
-      height: 64,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x1A000000),
-            blurRadius: 8,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.asset(
-              image,
-              fit: BoxFit.cover,
-              filterQuality: FilterQuality.medium,
-            ),
-            if (imageLabel != null)
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(imageLabel!, style: AppTextStyles.coverLabel),
-                  ),
-                ),
-              ),
           ],
         ),
       ),

@@ -1,12 +1,12 @@
 import 'package:deen_app/prayertimes_page.dart';
-import 'package:deen_app/design.dart';
+import 'package:hudu_ui/hudu_ui.dart';
 import 'package:deen_app/prayer_service.dart';
 import 'package:deen_app/city_search.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 
 class LocationPermissionPage extends StatefulWidget {
-  const LocationPermissionPage({Key? key}) : super(key: key);
+  const LocationPermissionPage({super.key});
 
   @override
   State<LocationPermissionPage> createState() => _LocationPermissionPageState();
@@ -136,13 +136,6 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
     );
   }
 
-  void _useCurrentLocation() async {
-    // You'll need to add location permission package
-    // For now, this is a placeholder
-    // You can use geolocator package: https://pub.dev/packages/geolocator
-    print('Use current location');
-  }
-
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -242,7 +235,7 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
                       ),
                       // Buttons don't inherit the app font, so set it here
                       textStyle: const TextStyle(
-                        fontFamily: 'IBMPlexArabic',
+                        fontFamily: HuduTheme.fontFamily,
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                       ),
@@ -289,7 +282,7 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
               textAlign: TextAlign.right,
               cursorColor: AppColors.zinc700,
               style: TextStyle(
-                fontFamily: 'IBMPlexArabic',
+                fontFamily: HuduTheme.fontFamily,
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
                 color: AppColors.zinc700,
@@ -298,7 +291,7 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
                 hintText: 'أدخل مدينتك من فضلك.',
                 hintTextDirection: TextDirection.rtl,
                 hintStyle: TextStyle(
-                  fontFamily: 'IBMPlexArabic',
+                  fontFamily: HuduTheme.fontFamily,
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: AppColors.zinc400,

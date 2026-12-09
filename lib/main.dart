@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'design.dart';
+import 'package:hudu_ui/hudu_ui.dart';
 import 'onboarding_screen.dart';
 import 'prayer_service.dart';
 import 'prayertimes_page.dart';
@@ -39,14 +39,9 @@ class MyApp extends StatelessWidget {
     return ValueListenableBuilder<bool>(
       valueListenable: AppTheme.isDarkNotifier,
       builder: (context, isDark, _) {
-        final brightness = isDark ? Brightness.dark : Brightness.light;
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: ThemeData(
-            fontFamily: 'IBMPlexArabic',
-            brightness: brightness,
-            scaffoldBackgroundColor: AppColors.background,
-          ),
+          theme: isDark ? HuduTheme.dark() : HuduTheme.light(),
           // Status bar icons follow the mode (dark icons on light pages)
           builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
             value: isDark

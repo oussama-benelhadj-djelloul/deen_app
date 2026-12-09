@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'home_page.dart';
-import 'design.dart';
+import 'package:hudu_ui/hudu_ui.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -97,7 +97,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         SizedBox(height: 12),
                         Text(
                           "في تطبيق دين",
-                          style: TextStyle(fontSize: 32, color: AppColors.zinc400),
+                          style: TextStyle(
+                            fontSize: 32,
+                            color: AppColors.zinc400,
+                          ),
                         ),
                       ],
                     ),

@@ -3,10 +3,10 @@
 // Used to compare the UI before and after a refactor:
 //   tool/screenshots.sh .screenshots/after
 import 'package:deen_app/adhkar_data.dart';
-import 'package:deen_app/design.dart';
 import 'package:deen_app/main.dart' as app;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hudu_ui/hudu_ui.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
