@@ -1,0 +1,223 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Plex; font-weight: 400; src: url('file:///Users/laidlakhal/Documents/GitHub/deen_app/assets/fonts/IBMPlexSansArabic-Regular.ttf'); }
+@font-face { font-family: Plex; font-weight: 500; src: url('file:///Users/laidlakhal/Documents/GitHub/deen_app/assets/fonts/IBMPlexSansArabic-Medium.ttf'); }
+@font-face { font-family: Plex; font-weight: 600; src: url('file:///Users/laidlakhal/Documents/GitHub/deen_app/assets/fonts/IBMPlexSansArabic-SemiBold.ttf'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #ffffff; }
+body { font-family: Plex, sans-serif; color: #18181b; position: relative; --u: 1.765px; }
+
+/* Intro and outro */
+.brand { position: absolute; left: 0; right: 0; top: 640px; display: flex; flex-direction: column; align-items: center; }
+.brand .icon { width: 220px; height: 220px; border-radius: 50px; display: block;
+  box-shadow: 0 0 0 1.5px #e4e4e7, 0 24px 48px rgba(24,24,27,.08); }
+.brand .name { font-weight: 600; font-size: 96px; line-height: 1; margin-top: 56px; letter-spacing: 0; }
+.brand .sub { direction: rtl; font-weight: 500; font-size: 42px; color: #71717b; margin-top: 30px; }
+
+/* Captions */
+.cap { position: absolute; top: 236px; left: 0; right: 0; text-align: center; direction: rtl;
+  font-size: 54px; line-height: 1.38; }
+.cap div { will-change: transform, opacity; }
+.cap .l1 { font-weight: 600; }
+.cap .l2 { font-weight: 500; color: #71717b; }
+
+/* Phone */
+.phone { position: absolute; left: 256px; top: 470px; width: 568px; height: 1228px; padding: 14px;
+  background: #111113; border-radius: 80px;
+  box-shadow: 0 40px 90px rgba(24,24,27,.14), inset 0 0 0 3px #3f3f46; }
+.screen { position: relative; width: 540px; height: 1200px; border-radius: 66px; overflow: hidden; background: #fff;
+  transform: translateZ(0); }
+.screen img.shot { position: absolute; inset: 0; width: 540px; height: 1200px; display: block; }
+
+.status { position: absolute; top: 0; left: 0; right: 0; height: 36px; display: flex; align-items: center;
+  justify-content: space-between; padding: 8px 40px 0; font-weight: 600; font-size: 22px; direction: ltr;
+  font-family: -apple-system, 'SF Pro Text', sans-serif; z-index: 5; }
+.status svg { height: 19px; width: auto; }
+.status .icons { display: flex; gap: 8px; align-items: center; }
+.cam { position: absolute; top: 15px; left: 50%; margin-left: -10px; width: 20px; height: 20px; border-radius: 50%;
+  background: #0a0a0b; z-index: 6; }
+
+.shade { position: absolute; inset: 0; background: rgba(244,244,245,.35);
+  backdrop-filter: blur(calc(var(--u)*14)) saturate(.9); z-index: 3; }
+.notes { position: absolute; top: 9%; left: 4.5%; right: 4.5%; display: flex; flex-direction: column;
+  gap: calc(var(--u)*8); direction: rtl; z-index: 4; }
+.note { background: rgba(255,255,255,.94); border-radius: calc(var(--u)*20); padding: calc(var(--u)*13) calc(var(--u)*14);
+  display: flex; gap: calc(var(--u)*11); align-items: flex-start; box-shadow: 0 calc(var(--u)*6) calc(var(--u)*18) rgba(24,24,27,.08); }
+.note img { width: calc(var(--u)*34); height: calc(var(--u)*34); border-radius: 50%; background: #fff;
+  box-shadow: inset 0 0 0 1px #e4e4e7; flex: none; }
+.note .meta { font-size: calc(var(--u)*10.5); color: #71717b; }
+.note .t { font-size: calc(var(--u)*13.5); font-weight: 600; margin-top: calc(var(--u)*1); }
+.note .b { font-size: calc(var(--u)*12); color: #52525c; margin-top: calc(var(--u)*1); }
+
+.tap { position: absolute; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%;
+  background: rgba(24,24,27,.16); z-index: 7; opacity: 0; }
+</style></head>
+<body>
+
+<div class="brand" id="brand">
+  <img class="icon" id="bIcon" src="a/icon.png">
+  <div class="name" id="bName">Deen</div>
+  <div class="sub" id="bSub">مواقيت الصلاة والأذكار، بهدوء 🌿</div>
+</div>
+
+<div class="cap" id="cap"><div class="l1" id="c1"></div><div class="l2" id="c2"></div></div>
+
+<div class="phone" id="phone">
+  <div class="screen">
+    <img class="shot" id="s_prayer" src="a/prayer.png">
+    <img class="shot" id="s_reader1" src="a/reader1.png">
+    <img class="shot" id="s_reader2" src="a/reader2.png">
+    <img class="shot" id="s_reader3" src="a/reader3.png">
+    <img class="shot" id="s_adhkar" src="a/adhkar.png">
+    <img class="shot" id="s_prayer2" src="a/prayer.png">
+    <img class="shot" id="s_prayer_dark" src="a/prayer_dark.png">
+    <img class="shot" id="s_city" src="a/city.png">
+
+    <div class="shade" id="shade"></div>
+    <div class="notes">
+      <div class="note" id="n1"><img src="a/icon.png"><div><div class="meta">Deen · الآن</div>
+        <div class="t">أذكار الصباح</div><div class="b">اضغط لقراءة أذكار الصباح</div></div></div>
+      <div class="note" id="n2"><img src="a/icon.png"><div><div class="meta">Deen · منذ 12 دقيقة</div>
+        <div class="t">صلاة الفجر بعد دقيقتين</div><div class="b">الجزائر</div></div></div>
+    </div>
+
+    <div class="status" id="stL" style="background:#fff;color:#09090b"></div>
+    <div class="status" id="stD" style="background:#09090b;color:#fafafa"></div>
+    <div class="cam"></div>
+    <div class="tap" id="tap"></div>
+  </div>
+</div>
+
+<script>
+const SIGNAL = c => `<svg width="17" height="11" viewBox="0 0 17 11"><g fill="${c}"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></g></svg>`;
+const WIFI = c => `<svg width="15" height="11" viewBox="0 0 15 11"><g fill="${c}"><path d="M7.5 2.2c2.3 0 4.4.9 6 2.4l1.1-1.2C12.7 1.6 10.2.5 7.5.5S2.3 1.6.4 3.4l1.1 1.2c1.6-1.5 3.7-2.4 6-2.4z"/><path d="M7.5 5.4c1.4 0 2.7.5 3.7 1.4l1.1-1.2C11 4.4 9.3 3.7 7.5 3.7s-3.5.7-4.8 1.9l1.1 1.2c1-.9 2.3-1.4 3.7-1.4z"/><circle cx="7.5" cy="9.3" r="1.6"/></g></svg>`;
+const BATT = c => `<svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="${c}" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="${c}"/><rect x="22.6" y="4" width="1.6" height="4" rx=".8" fill="${c}" fill-opacity=".45"/></svg>`;
+for (const [id, c] of [['stL', '#09090b'], ['stD', '#fafafa']])
+  document.getElementById(id).innerHTML = `<span>9:41</span><span class="icons">${SIGNAL(c)}${WIFI(c)}${BATT(c)}</span>`;
+
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const prog = (t, a, d) => clamp((t - a) / d);
+const outQuint = x => 1 - Math.pow(1 - x, 5);
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const inCubic = x => x * x * x;
+const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const set = (el, o, tf, extra) => { el.style.opacity = o; el.style.transform = tf || 'none'; if (extra !== undefined) el.style.filter = extra; };
+
+// Screen sequence: [layer id, start, crossfade duration, drift px]
+const SEQ = [
+  ['s_prayer', -1, 0, 'x'],
+  ['s_reader1', 9.1, .6, 'fade'],
+  ['s_reader2', 10.7, .35, 'x'],
+  ['s_reader3', 11.95, .35, 'x'],
+  ['s_adhkar', 13.2, .6, 'fade'],
+  ['s_prayer2', 15.4, .6, 'fade'],
+  ['s_prayer_dark', 16.4, .85, 'reveal'],
+  ['s_city', 18.8, .6, 'fade'],
+];
+const REVEAL = [92, 70];
+
+// Captions: [in, out, line1, line2]
+const CAPS = [
+  [3.05, 5.85, 'مواقيت الصلاة', 'لمدينتك، بهدوء 🌿'],
+  [6.05, 8.85, 'تنبيه قبل كل صلاة', 'وتذكير بأذكارك في وقتها'],
+  [9.05, 13.0, 'اقرأ، واضغط لتعدّ', 'وينتقل بك الذكر تلقائيًا'],
+  [13.25, 15.25, 'حصن المسلم', 'كاملًا بين يديك'],
+  [15.45, 18.6, 'مريح للعين', 'في الليل والنهار'],
+  [18.85, 21.0, 'يعمل دون إنترنت', 'اختر مدينتك مرة واحدة'],
+];
+
+// Taps: [time, x, y] in screen px
+const TAPS = [
+  [8.55, 270, 150],
+  [10.35, 270, 560],
+  [11.6, 270, 560],
+  [12.95, 500, 70],
+  [15.1, 342, 1100],
+  [16.15, 92, 70],
+];
+
+let curCap = -1;
+function seek(t) {
+  // Intro / outro brand
+  const introIn = outQuint(prog(t, .15, .9)), nameIn = outQuint(prog(t, .45, .9)), subIn = outQuint(prog(t, .7, .9));
+  const introOut = inOut(prog(t, 2.35, .5));
+  const outroIcon = outQuint(prog(t, 21.75, .9)), outroName = outQuint(prog(t, 22.0, .9)), outroSub = outQuint(prog(t, 22.25, .9));
+  const outro = t > 21.5;
+  const iA = outro ? outroIcon : introIn * (1 - introOut);
+  const nA = outro ? outroName : nameIn * (1 - introOut);
+  const sA = outro ? outroSub : subIn * (1 - introOut);
+  const lift = outro ? 0 : -24 * introOut;
+  set($('bIcon'), iA, `translateY(${lift}px) scale(${.92 + .08 * (outro ? outroIcon : introIn)})`);
+  set($('bName'), nA, `translateY(${lift + 22 * (1 - (outro ? outroName : nameIn))}px)`);
+  set($('bSub'), sA, `translateY(${lift + 22 * (1 - (outro ? outroSub : subIn))}px)`);
+
+  // Phone in / out
+  const pIn = outQuint(prog(t, 2.65, 1.1)), pOut = inOut(prog(t, 21.1, .6));
+  set($('phone'), pIn * (1 - pOut), `translateY(${80 * (1 - pIn) + 50 * pOut}px) scale(${1 - .03 * pOut})`);
+
+  // Screen layers
+  let active = 0;
+  SEQ.forEach((s, i) => { if (t >= s[1]) active = i; });
+  const layer = (s, p) => {
+    if (!s[2]) return { o: 1, tf: 'none', clip: 'none' };
+    if (s[3] === 'fade') { const q = outCubic(clamp((p - .4) / .6)); return { o: q, tf: `translateY(${14 * (1 - q)}px)`, clip: 'none' }; }
+    if (s[3] === 'reveal') { const q = inOut(p); return { o: 1, tf: 'none', clip: `circle(${q * 1320}px at ${REVEAL[0]}px ${REVEAL[1]}px)` }; }
+    return { o: inOut(p), tf: 'none', clip: 'none' };
+  };
+  SEQ.forEach((s, i) => {
+    const el = $(s[0]);
+    const p = s[2] ? prog(t, s[1], s[2]) : 1;
+    if (i === active) {
+      const L = layer(s, p); set(el, L.o, L.tf); el.style.clipPath = L.clip; el.style.zIndex = 2;
+    } else if (i === active - 1) {
+      const nx = SEQ[active], pn = prog(t, nx[1], nx[2]);
+      const o = nx[3] === 'fade' ? 1 - inOut(clamp(pn / .45)) : 1;
+      set(el, o, 'none'); el.style.clipPath = 'none'; el.style.zIndex = 1;
+    } else { set(el, 0, 'none'); el.style.zIndex = 0; }
+  });
+
+  // Status bar follows the dark screen: revealed with it, then fades out with it
+  const di = SEQ.findIndex(s => s[0] === 's_prayer_dark');
+  const stD = $('stD');
+  stD.style.opacity = 0; stD.style.clipPath = 'none';
+  if (active === di) { stD.style.opacity = 1; stD.style.clipPath = layer(SEQ[di], prog(t, SEQ[di][1], SEQ[di][2])).clip; }
+  if (active === di + 1) stD.style.opacity = 1 - inOut(clamp(prog(t, SEQ[di + 1][1], SEQ[di + 1][2]) / .45));
+
+  // Notifications
+  const shIn = inOut(prog(t, 6.0, .5)), nOut = inOut(prog(t, 8.85, .4));
+  $('shade').style.opacity = shIn * (1 - nOut);
+  const n1 = outQuint(prog(t, 6.2, .8)), n2 = outQuint(prog(t, 6.5, .8));
+  set($('n1'), n1 * (1 - nOut), `translateY(${-50 * (1 - n1) - 16 * nOut}px) scale(${1 - .02 * nOut})`);
+  set($('n2'), n2 * (1 - nOut), `translateY(${-50 * (1 - n2) - 16 * nOut}px) scale(${1 - .02 * nOut})`);
+
+  // Tap indicator
+  const tap = $('tap'); tap.style.opacity = 0;
+  for (const [tt, x, y] of TAPS) {
+    const p = (t - tt) / .55;
+    if (p >= 0 && p <= 1) {
+      const a = p < .3 ? outCubic(p / .3) : 1 - inOut((p - .3) / .7);
+      tap.style.left = x + 'px'; tap.style.top = y + 'px';
+      tap.style.opacity = a;
+      tap.style.transform = `scale(${.55 + .45 * outCubic(Math.min(1, p / .45))})`;
+    }
+  }
+
+  // Captions
+  let ci = -1;
+  CAPS.forEach((c, i) => { if (t >= c[0] - .001 && t < c[1] + .35) ci = i; });
+  if (ci !== curCap) { curCap = ci; if (ci >= 0) { $('c1').textContent = CAPS[ci][2]; $('c2').textContent = CAPS[ci][3]; } }
+  if (ci < 0) { $('c1').style.opacity = 0; $('c2').style.opacity = 0; }
+  else {
+    const [a, b] = CAPS[ci];
+    for (const [id, delay] of [['c1', 0], ['c2', .09]]) {
+      const pin = outQuint(prog(t, a + delay, .75)), pout = inCubic(prog(t, b + delay * .5, .3));
+      set($(id), pin * (1 - pout), `translateY(${24 * (1 - pin) - 10 * pout}px)`, ((1 - pin) * 6 + pout * 3) < .01 ? 'none' : `blur(${(1 - pin) * 6 + pout * 3}px)`);
+    }
+  }
+}
+window.seek = seek;
+seek(0);
+</script>
+</body></html>
