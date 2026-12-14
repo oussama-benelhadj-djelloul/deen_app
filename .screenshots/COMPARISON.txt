@@ -1,0 +1,38 @@
+Before/after comparison (status bar and prayer countdown masked)
+
+== before vs after
+01_onboarding.png: IDENTICAL
+02_location_search.png: IDENTICAL
+03_prayer_times_light.png: IDENTICAL
+04_prayer_times_dark.png: IDENTICAL
+05_adhkar_categories.png: 10273 px differ, max delta 6/255
+06_adhkar_chapters.png: IDENTICAL
+07_dhikr_reader.png: IDENTICAL
+08_dhikr_reader_dark.png: IDENTICAL
+09_adhkar_categories_dark.png: IDENTICAL
+DIFFERENCES
+
+== before vs before2
+01_onboarding.png: IDENTICAL
+02_location_search.png: IDENTICAL
+03_prayer_times_light.png: IDENTICAL
+04_prayer_times_dark.png: IDENTICAL
+05_adhkar_categories.png: 10267 px differ, max delta 6/255
+06_adhkar_chapters.png: IDENTICAL
+07_dhikr_reader.png: IDENTICAL
+08_dhikr_reader_dark.png: IDENTICAL
+09_adhkar_categories_dark.png: 13173 px differ, max delta 7/255
+DIFFERENCES
+
+== before2 vs after2
+01_onboarding.png: IDENTICAL
+02_location_search.png: IDENTICAL
+03_prayer_times_light.png: IDENTICAL
+04_prayer_times_dark.png: IDENTICAL
+05_adhkar_categories.png: IDENTICAL
+06_adhkar_chapters.png: IDENTICAL
+07_dhikr_reader.png: IDENTICAL
+08_dhikr_reader_dark.png: IDENTICAL
+09_adhkar_categories_dark.png: 13173 px differ, max delta 7/255
+DIFFERENCES
+
